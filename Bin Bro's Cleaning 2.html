@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bin Bro’s Cleaning | Sacramento Trash Bin Washing Services</title>
+    <style>
+        /* Color Palette & Custom Theme Variables based on Bin Bro’s Brand Assets */
+        :root {
+            --brand-blue: #7ba4c4;       /* Main background shade */
+            --brand-green: #7fa475;      /* Accent green from logo border */
+            --brand-dark-green: #486144; /* Contrast typography */
+            --brand-yellow: #f8c22c;     /* Flashy offer bubble */
+            --brand-red: #ff3333;        /* Price text accent */
+            --light-cream: #f4f6f0;      /* Card typography background */
+            --dark-gray: #222222;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial Black', 'Impact', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-cream);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        /* Target Top Utility Info */
+        .location-banner {
+            background-color: var(--dark-gray);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .location-banner span {
+            text-decoration: underline;
+            color: var(--brand-blue);
+        }
+
+        /* Header & Profile Section */
+        header {
+            background-color: var(--brand-blue);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--brand-green);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid var(--light-cream);
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+            background-color: #000; /* Dark background to match logo border */
+        }
+
+        .logo-text {
+            color: var(--light-cream);
+            font-size: 3rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px var(--brand-dark-green);
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--dark-gray);
+            font-style: italic;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(123, 164, 196, 0.85), rgba(127, 164, 117, 0.85));
+            padding: 50px 20px;
+            text-align: center;
+            color: white;
+            border-bottom: 5px solid var(--brand-green);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 25px auto;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        /* Promo Badge Style */
+        .promo-badge {
+            background-color: var(--brand-yellow);
+            color: black;
+            display: inline-block;
+            padding: 25px 35px;
+            border-radius: 20px;
+            border: 4px dashed var(--dark-gray);
+            transform: rotate(-2deg);
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.15);
+            margin: 10px 0;
+        }
+
+        .promo-badge h2 {
+            font-size: 1.4rem;
+            text-transform: uppercase;
+        }
+
+        .promo-badge .price {
+            font-size: 3.5rem;
+            color: var(--brand-red);
+            display: block;
+            line-height: 1;
+            margin: 10px 0;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        /* Interactive Carousel Section */
+        .carousel-section {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .carousel-section h2 {
+            font-size: 2rem;
+            color: var(--brand-dark-green);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .carousel-container {
+            position: relative;
+            background: #fff;
+            border: 5px solid var(--brand-blue);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .carousel-slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 450px;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        /* Carousel Navigation Buttons */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(72, 97, 68, 0.8);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+
+        .carousel-btn:hover {
+            background: var(--brand-dark-green);
+        }
+
+        .prev { left: 15px; }
+        .next { right: 15px; }
+
+        /* Main Container Layout */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            .logo-text { font-size: 2.2rem; }
+            .carousel-slides { height: 300px; }
+        }
+
+        /* Panels */
+        .panel {
+            background: white;
+            border: 4px solid var(--brand-blue);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 4px 4px 0px var(--brand-green);
+        }
+
+        .panel h3 {
+            font-size: 1.8rem;
+            color: var(--brand-dark-green);
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--brand-blue);
+            padding-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .service-list { list-style: none; }
+        .service-list li {
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-transform: uppercase;
+            padding: 8px;
+            background: var(--light-cream);
+            border-radius: 8px;
+        }
+
+        .checkmark {
+            color: #fff;
+            background-color: #24cc24;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 2px solid #117a11;
+        }
+
+        .phone-box {
+            background-color: var(--brand-green);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 50px;
+            font-size: 2rem;
+            margin: 25px 0;
+            border: 4px solid var(--brand-dark-green);
+            display: inline-block;
+            width: 100%;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .phone-box:hover {
+            transform: scale(1.02);
+            background-color: var(--brand-dark-green);
+        }
+
+        footer {
+            background-color: var(--brand-dark-green);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="location-banner">
+        📍 Strictly Serving: <span>South Sacramento and Elk Grove Area</span>
+    </div>
+
+    <header>
+        <!-- Profile Picture added verbatim from asset -->
+        <img src="C:\Users\aldri\Downloads\BBPFP.png" alt="lol" class="profile-pic">
+        <div class="logo-text">Bin Bro’s Cleaning</div>
+        <div class="tagline">The Fresher Bin Solution</div>
+    </header>
+
+    <section class="hero">
+        <h1>Professional Garbage Bin Cleaning Services</h1>
+        <p>Don't let dirty bins invite pests and smells into your home. We sanitize, deodorize, and restore your trash bins back to pristine condition directly at your curb!</p>
+        
+        <div class="promo-badge">
+            <h2>New Customers Get</h2>
+            <span class="price">$10</span>
+            <h3>Per Bin!</h3>
+        </div>
+    </section>
+
+    <!-- Satisfied Customers Photo Carousel Section -->
+    <section class="carousel-section">
+        <h2>Our Results In Action</h2>
+        <div class="carousel-container">
+            <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+            
+            <div class="carousel-slides" id="carouselSlides">
+                <!-- Slide 1 -->
+                <div class="slide">
+                    <img src="C:\Users\aldri\Downloads\IMG_4523.png" alt="Sparkling Clean Trash Bin Interior">
+                    <div class="slide-caption">Sparkling Clean Trash Bin Interior Results</div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="slide">
+                    <img src="C:\Users\aldri\Downloads\IMG_4417.png" alt="Sanitized and Restored Garbage Can">
+                    <div class="slide-caption">Sanitized and Odor-Free Garbage Can Interior</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="panel">
+            <h3>Our Specializations</h3>
+            <ul class="service-list">
+                <li>Maggot Removal <span class="checkmark">✓</span></li>
+                <li>Cobweb Removal <span class="checkmark">✓</span></li>
+                <li>Odor / Stench Removal <span class="checkmark">✓</span></li>
+            </ul>
+        </div>
+
+        <div class="panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <h3>Book Your Cleaning</h3>
+                <p style="font-family: Arial, sans-serif; margin-bottom: 15px; font-weight: bold;">
+                    Ready for a clean yard baseline? Call or Text the Bin Bro's team today to schedule your neighborhood cleaning pickup window. 
+                </p>
+            </div>
+            
+            <div>
+                <a href="tel:4159169835" class="phone-box">
+                    (415) - 916 - 9835
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Bin Bro’s Cleaning. All Rights Reserved. Based & Operated in Sacramento, CA.</p>
+    </footer>
+
+    <!-- Light JavaScript Controller for Carousel Interaction -->
+    <script>
+        let currentSlide = 0;
+        const slides = document.getElementById('carouselSlides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            } else if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            }
+            slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+    </script>
+
+</body>
+</html>
